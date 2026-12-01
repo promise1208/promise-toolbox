@@ -1,6 +1,8 @@
-# noVNC 中文桌面入口
+# novnc-desktop · 面向 AI Agent 的 VNC 桌面共享工具
 
-给已有 VNC 桌面加上中文选择首页、深色标准版主题，以及供 Agent 使用的远程共享 skill。首页提供标准版、Lite 和 Auto；在已验证的 Debian 包中，Auto 是 Lite 的兼容入口。
+当 Agent 在远程服务器上操作浏览器，需要你登录、筛选表格或检查页面时，可以把当前桌面交给你。Agent 按随附的 skill 找到已有 VNC 会话并验证连接，你通过 SSH 端口转发在本机浏览器打开链接。操作完成后告诉 Agent，它就能在同一个会话中继续工作。
+
+中文首页提供带工具栏的 noVNC 标准版和直接进入桌面的 VNC Lite。在已验证的 Debian 包中，VNC Auto 是 Lite 的兼容入口。
 
 ## 部署网页
 
