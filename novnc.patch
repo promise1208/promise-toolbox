@@ -1,0 +1,30 @@
+--- a/vnc.html
++++ b/vnc.html
+@@ -15,7 +15,7 @@
+     or the fragment:
+         http://example.com/#host=HOST&port=PORT&encrypt=1
+     -->
+-    <title>noVNC</title>
++    <title>noVNC · Remote Desktop</title>
+ 
+     <meta charset="utf-8" />
+ 
+@@ -55,6 +55,7 @@
+ 
+     <!-- Stylesheets -->
+     <link rel="stylesheet" href="app/styles/base.css" />
++    <link rel="stylesheet" href="app/styles/desktop.css" />
+ 
+     <!--
+     <script type='text/javascript'
+--- a/app/ui.js
++++ b/app/ui.js
+@@ -1652,6 +1652,8 @@
+ // Set up translations
+ var LINGUAS = ["de", "el", "es", "nl", "pl", "sv", "tr", "zh"];
+ l10n.setup(LINGUAS);
++l10n.language = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh-CN";
++document.documentElement.lang = l10n.language;
+ if (l10n.language !== "en" && l10n.dictionary === undefined) {
+     WebUtil.fetchJSON('app/locale/' + l10n.language + '.json', function (translations) {
+         l10n.dictionary = translations;
