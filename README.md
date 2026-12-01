@@ -28,6 +28,10 @@ websockify --web "$webroot" 127.0.0.1:6080 127.0.0.1:5901
 
 在 VS Code Remote SSH 的“端口”面板转发 6080，打开对应本地地址的根路径。标准版默认简体中文，访问 `vnc.html?lang=en` 可使用英文。已有 Unix socket 网关的部署方式见 skill。
 
+## 共享 Ubuntu 实际桌面
+
+对 Agent 说“共享我已登录的 Ubuntu 桌面”。在 X11 环境中，Agent 可通过 x0tigervncserver 捕获已有会话。测试时已从浏览器进入 1920×1080 的 Ubuntu 桌面并由用户解锁。使用 VS Code 时，在“端口”面板转发 Agent 提供的服务器端口，再打开面板对应的本地地址。[会话识别、转发和排障步骤](skills/novnc-desktop/SKILL.md#共享已登录的-ubuntu-桌面)
+
 ## 安装 Agent skill
 
 从仓库根目录执行：

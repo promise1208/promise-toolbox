@@ -1,13 +1,32 @@
 ---
 name: novnc-desktop
-description: 当用户要求共享本服务器上的已有 VNC 桌面、通过 VS Code Remote SSH 打开 noVNC 或 VNC Lite、恢复 6080 入口或维护中文选择页时使用。
+description: 当用户要求共享已登录的 Ubuntu X11 桌面或已有 VNC 桌面、通过 VS Code Remote SSH 打开 noVNC 或 VNC Lite、恢复 6080 入口或维护中文选择页时使用。
 ---
 
 # 共享已有的 noVNC 桌面
 
 用户需要接手网页或图形应用时，复用目标 VNC 桌面。从该桌面打开所需网站、文件管理器、文档查看器或其他已安装的应用。从 SSH 启动窗口时，使用目标会话的 DISPLAY 和对应 X11 授权环境，确认窗口出现在该桌面后再交给用户。共享范围是整个桌面，包括可见的其他窗口和弹窗。用户操作期间暂停鼠标和键盘自动化，收到交还信号后继续。浏览器登录由用户自行完成；Cookie、密码及 X11 授权文件仅由原会话使用。
 
-## 找到会话
+## 共享已登录的 Ubuntu 桌面
+
+用户说“共享 Ubuntu 桌面”时，先用 `loginctl list-sessions` 找到其活动的本地图形会话，再通过 `loginctl show-session "$sid" -p Name -p Type -p Active -p Seat -p Display -p LockedHint` 核对归属。以下流程适用于 X11。Wayland 会话使用桌面环境提供的远程桌面功能。
+
+1. 使用目标用户的 X11 环境，核对 `DISPLAY`、`XAUTHORITY` 路径及 `xdpyinfo` 返回的分辨率。本次验证环境为 Ubuntu X11、显示器 `:0`。锁屏时由用户在共享画面自行解锁。
+2. 在用户私有运行目录创建会话，启动 x0tigervncserver 捕获该显示器。示例假定已设置目标会话环境和指向已部署 noVNC 页面的 `webroot`。
+
+```bash
+umask 077
+session_dir=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/novnc.XXXXXX")
+setsid -f timeout 1h x0tigervncserver -display "$DISPLAY" -rfbport -1 \
+    -rfbunixpath "$session_dir/view.sock" -rfbunixmode 0600 -SecurityTypes None -AlwaysShared
+setsid -f timeout 1h websockify --web "$webroot" \
+    --unix-listen "$session_dir/web.sock" --unix-target "$session_dir/view.sock"
+```
+
+3. 等待两个 socket 就绪。仅在私有 Unix socket 上使用上述无密码 RFB 配置。多用户服务器优先让用户用 SSH 本地转发直接连接私有 web.sock。由可信本机用户共享回环端口时，可按下节创建限时转发，例如选空闲的 6082，让用户在 VS Code 的端口面板转发它。
+4. 检查首页、WebSocket 握手和后端 RFB 版本响应。页面一直转圈时，从服务器回环端口验证完整握手，再核对 VS Code 分配的本地端口。已有浏览器专用桌面时，核对转发目标确实属于本次捕获的 Ubuntu 会话。
+
+## 找到已有 VNC 会话
 
 运行下面的只读检查。输出是当前用户拥有、同时提供网页和 VNC 套接字的会话目录。目录名随会话变化。
 
