@@ -14,6 +14,14 @@ Download or clone this repository. Copy the `skills/embedded-board-debug` folder
 
 For a new board, provide its build target and the serial or debug interface you use. The skill discovers the commands available in the running firmware. Flashing requires the board's own image, host tool and supported connection. Automated hardware reset requires a connected reset line or probe.
 
+## Plan a repair and resume a run
+
+> Use $embedded-board-debug to investigate why one tap sometimes increments the setting twice. Submit a Plan first. After I approve it, start a Goal to reproduce, fix and retest on the board. Test 20 taps one second apart. Each tap must increment both the displayed value and the downstream reading by exactly one. Stop if the board identity differs.
+
+Invoking the skill or approving a plan alone does not start a Goal. If native Plan mode cannot be selected, the skill explains the limitation and plans read-only. Without Goal tools, work can proceed only in the current turn. For diagnosis alone, ask to leave firmware unchanged.
+
+To resume, give the issue ID or archive path in the original thread. Ask to check the running version and last flash outcome before continuing from the first unverified row in `debug-plan.md`. Keep failed attempts alongside retest evidence. Verify the feature on the final build.
+
 ## Share a Windows COM port
 
 The skill includes the serial service, command-line launcher and PowerShell terminal. Codex and the operator can read the same output and send commands through one connection. MobaXterm users can connect to the same session over local Telnet. Install Python 3.11 or later and follow the [shared serial setup and usage guide](skills/embedded-board-debug/scripts/shared-serial/README.md).
