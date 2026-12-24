@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>远程桌面 · VNC</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; font-family: Inter, system-ui, sans-serif; color: #eaf4f5; background: radial-gradient(ellipse at 20% 0%, #1d424d, transparent 65%), #101d29; }
+main { width: min(100%, 580px); }
+h1 { font-size: clamp(30px, 6vw, 44px); margin: 0 0 28px; }
+a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 23px 26px; margin: 12px 0; border: 1px solid #41606c; border-radius: 16px; background: #1c313e; color: inherit; text-decoration: none; }
+a:hover, a:focus-visible { background: #24414d; border-color: #7ce1ce; }
+a:focus-visible { outline: 2px solid #7ce1ce; outline-offset: 3px; }
+strong { display: block; font-size: 22px; }
+small { display: block; margin-top: 6px; color: #c0d1d7; font-size: 15px; line-height: 1.5; }
+.arrow { color: #8debd5; font-size: 25px; }
+details { margin: 20px 2px 0; color: #c0d1d7; }
+summary { cursor: pointer; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { padding: 8px 12px; margin: 10px 0 0; font-size: 14px; }
+</style>
+<main><h1>选择远程桌面</h1>
+<a href="vnc.html?autoconnect=true"><span><strong>noVNC 标准版</strong><small>带工具栏，可使用剪贴板、全屏和缩放设置。</small></span><span class="arrow" aria-hidden="true">→</span></a>
+<a href="vnc_lite.html"><span><strong>VNC Lite 轻量版</strong><small>直接进入桌面，适合查看画面和日常操作。</small></span><span class="arrow" aria-hidden="true">→</span></a>
+<a href="vnc_auto.html"><span><strong>VNC Auto 自动连接</strong><small>通过旧版自动连接入口打开 VNC Lite。</small></span><span class="arrow" aria-hidden="true">→</span></a>
+<details><summary>原目录中的资源文件夹</summary><nav><a href="app/">app/</a><a href="core/">core/</a><a href="include/">include/</a><a href="utils/">utils/</a><a href="vendor/">vendor/</a></nav></details>
+</main></html>
