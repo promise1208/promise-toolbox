@@ -11,6 +11,7 @@
 | [`skills/reviewing-and-testing-code/`](skills/reviewing-and-testing-code/README.md) | [reviewing-and-testing-code](https://github.com/promise1208/reviewing-and-testing-code) | 面向嵌入式 Linux / FreeRTOS / RT-Thread / 裸机固件的软件缺陷审查与验证 Skill | [MIT](skills/reviewing-and-testing-code/LICENSE) |
 | [`skills/embedded-board-debug/`](skills/embedded-board-debug/README.md) | [embedded-board-debug](https://github.com/promise1208/embedded-board-debug) | 嵌入式实板调试工作流 Skill（中文版 / English）及 Windows 共享串口服务与终端工具 | [MIT](skills/embedded-board-debug/LICENSE) |
 | [`skills/novnc-desktop/`](skills/novnc-desktop/README.md) | [novnc-desktop](https://github.com/promise1208/novnc-desktop) | 面向 AI Agent 的远程 Linux 桌面共享工具，含中文 noVNC 首页补丁与 Agent Skill | [MPL-2.0](skills/novnc-desktop/LICENSE) |
+| [`skills/cadence-166-cis-library/`](skills/cadence-166-cis-library/SKILL.md) | [Cadence_lib](https://github.com/promise1208/Cadence_lib) | Cadence 16.6 元件库、CIS 与 [STEP 模型导入](skills/cadence-166-cis-library/references/step.md) | 未单独声明 |
 | [`scripts/ad-cadence/`](scripts/ad-cadence/README.md) | [ad_cadence](https://github.com/promise1208/ad_cadence) | Windows 上 Altium Designer (`.PcbDoc`) 与 Cadence Allegro (`.brd`) PCB 双向一键互转脚本 | [MIT](scripts/ad-cadence/LICENSE) |
 
 ---
@@ -31,6 +32,9 @@ cp -r skills/reviewing-and-testing-code ~/.agents/skills/
 cp -r skills/embedded-board-debug/中文版 ~/.agents/skills/embedded-board-debug
 # 或英文版：
 # cp -r skills/embedded-board-debug/English ~/.agents/skills/embedded-board-debug
+
+# Cadence 16.6 CIS 库维护与 3D 导入
+cp -r skills/cadence-166-cis-library ~/.agents/skills/
 
 # noVNC 桌面共享 Skill
 cp -r skills/novnc-desktop/skills/novnc-desktop ~/.agents/skills/
