@@ -14,6 +14,8 @@
 | [`skills/hardware-circuit-design/`](skills/hardware-circuit-design/SKILL.md) | 本仓库 | 从芯片手册和工况出发，计算外围参数、选型、整理 BOM 并核对原理图，附 [ADC 与电流采样示例](skills/hardware-circuit-design/references/worked-example.md) | 未单独声明 |
 | [`skills/cadence-166-cis-library/`](skills/cadence-166-cis-library/SKILL.md) | [Cadence_lib](https://github.com/promise1208/Cadence_lib) | Cadence 16.6 元件库、CIS 与 [STEP 模型导入](skills/cadence-166-cis-library/references/step.md) | 未单独声明 |
 | [`skills/cadence-schematic-standard/`](skills/cadence-schematic-standard/SKILL.md) | 本仓库 | 多页原理图分区、供电与信号映射、[逐页示例](skills/cadence-schematic-standard/references/sheet-atlas.md)和 Capture PST 等价性检查 | 未单独声明 |
+| [`skills/cadence-pcb-design/`](skills/cadence-pcb-design/SKILL.md) | 本仓库 | Allegro 16.6 建板、布局、布线、覆铜和报告核查，附[双层教学板流程](skills/cadence-pcb-design/references/native.md) | 未单独声明 |
+| [`scripts/embedded-doc-search/`](scripts/embedded-doc-search/) | 本仓库 | SQLite 嵌入式文档检索与 OCR 工具，支持选择资料目录，文档、索引和工程数据由使用者在仓库外自行管理 | 未单独声明 |
 | [`scripts/ad-cadence/`](scripts/ad-cadence/README.md) | [ad_cadence](https://github.com/promise1208/ad_cadence) | Windows 上 Altium Designer (`.PcbDoc`) 与 Cadence Allegro (`.brd`) PCB 双向一键互转脚本 | [MIT](scripts/ad-cadence/LICENSE) |
 
 ---
@@ -43,6 +45,9 @@ cp -r skills/cadence-166-cis-library ~/.agents/skills/
 
 # 多页原理图绘制与等价性核对
 cp -r skills/cadence-schematic-standard ~/.agents/skills/
+
+# Allegro PCB 设计与验证
+cp -r skills/cadence-pcb-design ~/.agents/skills/
 
 # noVNC 桌面共享 Skill
 cp -r skills/novnc-desktop/skills/novnc-desktop ~/.agents/skills/
