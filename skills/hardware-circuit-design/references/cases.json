@@ -1,0 +1,87 @@
+[
+  {
+    "name": "bus-divider", "kind": "divider",
+    "params": {
+      "vin_min_v": 18,
+      "vin_max_v": 30,
+      "top_ohm": 100000,
+      "bottom_ohm": 10000,
+      "top_tol": 0.01,
+      "bottom_tol": 0.01,
+      "leakage_a": 0.000001,
+      "limit_min_v": 0,
+      "limit_max_v": 3.3
+    }
+  },
+  {
+    "name": "adc-settling", "kind": "adc",
+    "params": {
+      "bits": 12,
+      "source_ohm": 9182,
+      "series_ohm": 100,
+      "switch_ohm": 1000,
+      "sample_f": 8e-12,
+      "available_s": 0.000001
+    }
+  },
+  {
+    "name": "ina180a1-low-side", "kind": "shunt",
+    "params": {
+      "i_min_a": 1,
+      "i_max_a": 10,
+      "rms_a": 10,
+      "shunt_ohm": 0.01,
+      "shunt_tol": 0.01,
+      "gain": 20,
+      "gain_tol": 0.01,
+      "offset_v": 0.00015,
+      "bias_v": 0,
+      "limit_min_v": 0,
+      "limit_max_v": 3.3
+    }
+  },
+  {
+    "name": "buck-ccm", "kind": "buck",
+    "params": {
+      "vin_max_v": 24,
+      "vout_v": 5,
+      "load_a": 2,
+      "inductance_min_h": 0.000022,
+      "frequency_min_hz": 500000,
+      "peak_limit_a": 3
+    }
+  },
+  {
+    "name": "ldo-thermal", "kind": "ldo",
+    "params": {
+      "vin_min_v": 4.75,
+      "vin_max_v": 5.25,
+      "vout_min_v": 3.25,
+      "vout_max_v": 3.35,
+      "load_a": 0.15,
+      "ground_a": 0.001,
+      "dropout_max_v": 0.4,
+      "ambient_c": 60,
+      "theta_ja_c_per_w": 100,
+      "junction_limit_c": 110
+    }
+  },
+  {
+    "name": "half-bridge", "kind": "bootstrap",
+    "params": {
+      "gate_coulomb": 4e-8,
+      "extra_coulomb": 3e-9,
+      "drain_a": 0.0002,
+      "on_max_s": 0.000045,
+      "droop_v": 0.5,
+      "effective_f": 1.5e-7
+    }
+  },
+  {
+    "name": "pierce", "kind": "crystal",
+    "params": {
+      "load_f": 1.2e-11,
+      "stray_f": 3e-12
+    }
+  }
+]

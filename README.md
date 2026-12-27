@@ -11,6 +11,7 @@
 | [`skills/reviewing-and-testing-code/`](skills/reviewing-and-testing-code/README.md) | [reviewing-and-testing-code](https://github.com/promise1208/reviewing-and-testing-code) | 面向嵌入式 Linux / FreeRTOS / RT-Thread / 裸机固件的软件缺陷审查与验证 Skill | [MIT](skills/reviewing-and-testing-code/LICENSE) |
 | [`skills/embedded-board-debug/`](skills/embedded-board-debug/README.md) | [embedded-board-debug](https://github.com/promise1208/embedded-board-debug) | 嵌入式实板调试工作流 Skill（中文版 / English）及 Windows 共享串口服务与终端工具 | [MIT](skills/embedded-board-debug/LICENSE) |
 | [`skills/novnc-desktop/`](skills/novnc-desktop/README.md) | [novnc-desktop](https://github.com/promise1208/novnc-desktop) | 面向 AI Agent 的远程 Linux 桌面共享工具，含中文 noVNC 首页补丁与 Agent Skill | [MPL-2.0](skills/novnc-desktop/LICENSE) |
+| [`skills/hardware-circuit-design/`](skills/hardware-circuit-design/SKILL.md) | 本仓库 | 从芯片手册和工况出发，计算外围参数、选型、整理 BOM 并核对原理图，附 [ADC 与电流采样示例](skills/hardware-circuit-design/references/worked-example.md) | 未单独声明 |
 | [`skills/cadence-166-cis-library/`](skills/cadence-166-cis-library/SKILL.md) | [Cadence_lib](https://github.com/promise1208/Cadence_lib) | Cadence 16.6 元件库、CIS 与 [STEP 模型导入](skills/cadence-166-cis-library/references/step.md) | 未单独声明 |
 | [`skills/cadence-schematic-standard/`](skills/cadence-schematic-standard/SKILL.md) | 本仓库 | 多页原理图分区、供电与信号映射、[逐页示例](skills/cadence-schematic-standard/references/sheet-atlas.md)和 Capture PST 等价性检查 | 未单独声明 |
 | [`scripts/ad-cadence/`](scripts/ad-cadence/README.md) | [ad_cadence](https://github.com/promise1208/ad_cadence) | Windows 上 Altium Designer (`.PcbDoc`) 与 Cadence Allegro (`.brd`) PCB 双向一键互转脚本 | [MIT](scripts/ad-cadence/LICENSE) |
@@ -33,6 +34,9 @@ cp -r skills/reviewing-and-testing-code ~/.agents/skills/
 cp -r skills/embedded-board-debug/中文版 ~/.agents/skills/embedded-board-debug
 # 或英文版：
 # cp -r skills/embedded-board-debug/English ~/.agents/skills/embedded-board-debug
+
+# 硬件电路设计与外围选型
+cp -r skills/hardware-circuit-design ~/.agents/skills/
 
 # Cadence 16.6 CIS 库维护与 3D 导入
 cp -r skills/cadence-166-cis-library ~/.agents/skills/

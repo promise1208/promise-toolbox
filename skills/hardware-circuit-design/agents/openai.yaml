@@ -1,0 +1,4 @@
+interface:
+  display_name: "硬件电路设计与外围选型"
+  short_description: "从芯片手册和应用需求出发，计算外围参数、选型、整理 BOM 并验证原理图"
+  default_prompt: "使用 $hardware-circuit-design，根据我提供的手册和工作条件设计外围电路，列出器件选型、计算依据和需要验证的项目。"
