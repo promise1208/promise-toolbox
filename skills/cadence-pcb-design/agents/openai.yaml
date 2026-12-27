@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cadence PCB 设计与验证"
+  short_description: "基于原理图与机械约束创建 Allegro PCB，完成布局、布线、铺铜和连通性复核"
+  default_prompt: "使用 $cadence-pcb-design，根据项目原理图和结构约束创建或优化 PCB，检查网表一致性、回流路径和制造风险。"
